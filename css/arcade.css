@@ -1,0 +1,455 @@
+/* =========================================================
+   ZONA ARCADE NEXOZAFRA · Estilos Vibrantes de los 4 Juegos
+   ========================================================= */
+.nz-arcade-section {
+  background:
+    radial-gradient(ellipse 75% 50% at 15% 15%, rgba(22, 163, 74, 0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 75% 50% at 85% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 60%),
+    linear-gradient(180deg, #12060b 0%, #1b0a14 55%, #12060b 100%);
+  padding-top: 6rem;
+  padding-bottom: 4rem;
+  color: #ffffff;
+}
+
+.nz-arcade-kicker {
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.28), rgba(2, 132, 199, 0.28));
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  color: #fde68a;
+}
+
+/* Selector superior de los 4 minijuegos */
+.nz-arcade-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  max-width: 960px;
+}
+
+@media (max-width: 767.98px) {
+  .nz-arcade-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.nz-arcade-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(36, 12, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 245, 246, 0.86);
+  transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nz-arcade-tab:hover {
+  transform: translateY(-2px);
+  border-color: rgba(250, 204, 21, 0.55);
+  color: #ffffff;
+}
+
+.nz-arcade-tab.is-active {
+  background: linear-gradient(135deg, #274e2b 0%, #1b3644 100%);
+  border-color: #facc15;
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(2, 132, 199, 0.25);
+}
+
+.nz-tab-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.icon-ninja {
+  background: rgba(132, 204, 22, 0.22);
+  color: #bef264;
+}
+
+.icon-patio {
+  background: rgba(20, 184, 166, 0.24);
+  color: #5eead4;
+}
+
+.icon-ruta {
+  background: rgba(245, 158, 11, 0.24);
+  color: #fcd34d;
+}
+
+.icon-relampago {
+  background: rgba(56, 189, 248, 0.24);
+  color: #7dd3fc;
+}
+
+.nz-tab-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.nz-tab-sub {
+  display: block;
+  font-size: 0.72rem;
+  color: rgba(255, 245, 246, 0.7);
+}
+
+/* Ajuste general de la tarjeta arcade */
+.nz-arcade-section .nz-game-card {
+  max-width: 960px;
+}
+
+/* =========================================================
+   JUEGO 2: PATIO AL LÍMITE
+   ========================================================= */
+.nz-patio-board {
+  position: relative;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #11241c 0%, #15222b 100%);
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  padding: 1.1rem;
+  min-height: 440px;
+}
+
+.nz-patio-meter-wrap {
+  background: rgba(10, 20, 16, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.nz-patio-meter-track {
+  position: relative;
+  height: 16px;
+  margin-top: 1.45rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.nz-patio-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.18s linear, background 0.25s ease;
+}
+
+.nz-patio-meter-fill.meter-safe {
+  background: linear-gradient(90deg, #16a34a 0%, #22c55e 55%, #4ade80 100%);
+}
+
+.nz-patio-meter-fill.meter-warn {
+  background: linear-gradient(90deg, #d97706 0%, #f59e0b 100%);
+}
+
+.nz-patio-meter-fill.meter-danger {
+  background: linear-gradient(90deg, #dc2626 0%, #f43f5e 100%);
+}
+
+.nz-patio-meter-line {
+  position: absolute;
+  left: 60%;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  background: #fde047;
+  box-shadow: 0 0 8px rgba(253, 224, 71, 0.75);
+}
+
+.nz-patio-meter-tag {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: #0f172a;
+  border: 1px solid rgba(253, 224, 71, 0.55);
+  color: #fde047;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nz-patio-lots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 767.98px) {
+  .nz-patio-lots-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.nz-lot-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  min-height: 122px;
+  padding: 0.85rem;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+  user-select: none;
+}
+
+.nz-lot-tile:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.nz-lot-tile:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.nz-lot-tile.lot-ready {
+  background: linear-gradient(145deg, #14532d 0%, #166534 100%);
+  border-color: #4ade80;
+}
+
+.nz-lot-tile.lot-urgent {
+  background: linear-gradient(145deg, #78350f 0%, #0369a1 100%);
+  border-color: #facc15;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.28);
+}
+
+.nz-lot-tile.lot-flooded {
+  background: linear-gradient(145deg, #451a03 0%, #29150b 100%);
+  border-color: #92400e;
+  opacity: 0.88;
+}
+
+.nz-lot-tile.lot-reserve {
+  background: linear-gradient(145deg, #115e59 0%, #0f766e 100%);
+  border-color: #5eead4;
+}
+
+.nz-lot-tile.lot-cooldown {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(148, 163, 184, 0.35);
+  opacity: 0.72;
+  cursor: default;
+}
+
+.nz-lot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.nz-lot-title {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.nz-lot-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.nz-lot-status {
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-top: 0.35rem;
+}
+
+.nz-lot-timer-track {
+  height: 5px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  margin-top: 0.45rem;
+}
+
+.nz-lot-timer-bar {
+  height: 100%;
+  background: #fde047;
+  transition: width 0.1s linear;
+}
+
+.nz-patio-feedback {
+  min-height: 1.5rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #fde68a;
+}
+
+/* =========================================================
+   JUEGO 3: RUTA A FÁBRICA
+   ========================================================= */
+.nz-ruta-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.85rem;
+}
+
+.btn-nz-lane {
+  min-width: 140px;
+  padding: 0.65rem 1.25rem;
+  border-radius: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0f766e 0%, #0284c7 100%);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  box-shadow: 0 8px 18px rgba(2, 132, 199, 0.28);
+}
+
+.btn-nz-lane:hover,
+.btn-nz-lane:focus-visible {
+  color: #ffffff;
+  filter: brightness(1.1);
+}
+
+.btn-nz-lane:active {
+  transform: scale(0.96);
+}
+
+/* =========================================================
+   JUEGO 4: COSECHA RELÁMPAGO
+   ========================================================= */
+.nz-rel-board {
+  position: relative;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  padding: 1.1rem;
+  min-height: 430px;
+}
+
+.nz-rel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+@media (max-width: 767.98px) {
+  .nz-rel-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+}
+
+.nz-rel-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 112px;
+  padding: 0.65rem 0.5rem;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.65);
+  color: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
+  user-select: none;
+}
+
+.nz-rel-cell:active {
+  transform: scale(0.95);
+}
+
+.nz-rel-cell.cell-idle {
+  cursor: default;
+}
+
+.nz-rel-cell.cell-high {
+  background: linear-gradient(150deg, #991b1b 0%, #d97706 100%);
+  border-color: #fde047;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(217, 119, 6, 0.35);
+}
+
+.nz-rel-cell.cell-mature {
+  background: linear-gradient(150deg, #15803d 0%, #16a34a 100%);
+  border-color: #86efac;
+  color: #ffffff;
+}
+
+.nz-rel-cell.cell-immature {
+  background: linear-gradient(150deg, #334155 0%, #475569 100%);
+  border-color: #94a3b8;
+  color: #e2e8f0;
+}
+
+.nz-rel-cell.cell-mud {
+  background: linear-gradient(150deg, #451a03 0%, #78350f 100%);
+  border-color: #f87171;
+  color: #fecaca;
+}
+
+.nz-rel-icon {
+  font-size: 1.45rem;
+  line-height: 1;
+  margin-bottom: 0.28rem;
+}
+
+.nz-rel-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.nz-rel-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  opacity: 0.9;
+  margin-top: 0.15rem;
+}
+
+.nz-rel-bar-wrap {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 7px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.nz-rel-bar {
+  height: 100%;
+  background: #fde047;
+}
+
+.nz-rel-cell.flash-hit {
+  box-shadow: 0 0 0 3px #4ade80;
+}
+
+.nz-rel-cell.flash-miss {
+  box-shadow: 0 0 0 3px #f43f5e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nz-arcade-tab,
+  .nz-lot-tile,
+  .nz-rel-cell,
+  .nz-patio-meter-fill {
+    transition: none !important;
+  }
+}

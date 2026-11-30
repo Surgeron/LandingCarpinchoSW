@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zona Arcade · NexoZafra | Carpincho SW</title>
+  <meta name="description" content="Zona Arcade NexoZafra con 4 minijuegos interactivos sobre cosecha de caña de azúcar y clima para el Ingenio La Esperanza. Presentado por Carpincho SW.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 & Bootstrap Icons 1.11.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/arcade.css">
+</head>
+<body class="nz-game-page d-flex flex-column min-vh-100">
+
+  <!-- =========================================================
+       NAVBAR SUPERIOR DEDICADA
+       ========================================================= -->
+  <header>
+    <nav id="main-nav" class="navbar fixed-top navbar-dark nz-navbar navbar-scrolled" aria-label="Navegación de Zona Arcade">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+          <svg class="nz-brand-mark" width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="1" y="1" width="34" height="34" rx="9" fill="#360d19" stroke="#e6c7b5" stroke-opacity="0.35" stroke-width="1.2"/>
+            <!-- Tallo estilizado de caña -->
+            <path d="M13 27V11.5M13 21.5L9.5 18M13 15.5L16.5 12" stroke="#e6c7b5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Arcos de radar pluvial -->
+            <path d="M19.5 23.5C22.2 21.2 23.8 17.8 23.8 14.2" stroke="#dc2b4a" stroke-width="2" stroke-linecap="round"/>
+            <path d="M23.5 26C27.2 22.8 29.2 18.2 29.2 13" stroke="#dc2b4a" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="13" cy="27" r="2" fill="#dc2b4a"/>
+          </svg>
+          <span class="d-flex flex-column lh-1">
+            <span class="nz-brand-name">NexoZafra</span>
+            <span class="nz-brand-by">por Carpincho SW</span>
+          </span>
+        </a>
+
+        <a href="index.html" class="btn btn-sm btn-nz-nav">
+          <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Volver a la landing
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-grow-1">
+    <section class="nz-arcade-section position-relative overflow-hidden">
+      <div class="container">
+        <!-- Encabezado Zona Arcade -->
+        <div class="row justify-content-center text-center mb-4">
+          <div class="col-lg-8">
+            <span class="nz-eyebrow-pill nz-arcade-kicker mb-2">
+              <i class="bi bi-joystick me-2" aria-hidden="true"></i>Zona Arcade · NexoZafra
+            </span>
+            <h1 class="nz-game-title mt-2 mb-2">
+              4 desafíos rápidos de zafra y clima
+            </h1>
+            <p class="nz-game-subtitle mb-0">
+              Elegí un juego para competir por el récord del stand y descubrir cómo se decide antes de la lluvia.
+            </p>
+          </div>
+        </div>
+
+        <!-- Selector de 4 juegos -->
+        <div class="nz-arcade-tabs mx-auto mb-4" role="tablist" aria-label="Elegir minijuego">
+          <button type="button" class="nz-arcade-tab is-active" data-arcade-tab="ninja" role="tab" aria-selected="true" aria-controls="pane-game-ninja">
+            <span class="nz-tab-icon icon-ninja"><i class="bi bi-slash-circle-fill" aria-hidden="true"></i></span>
+            <span>
+              <span class="nz-tab-name">Zafra Ninja</span>
+              <span class="nz-tab-sub">Cortá cañas al vuelo</span>
+            </span>
+          </button>
+
+          <button type="button" class="nz-arcade-tab" data-arcade-tab="patio" role="tab" aria-selected="false" aria-controls="pane-game-patio">
+            <span class="nz-tab-icon icon-patio"><i class="bi bi-truck-front-fill" aria-hidden="true"></i></span>
+            <span>
+              <span class="nz-tab-name">Patio al Límite</span>
+              <span class="nz-tab-sub">Sostené 30 carros</span>
+            </span>
+          </button>
+
+          <button type="button" class="nz-arcade-tab" data-arcade-tab="ruta" role="tab" aria-selected="false" aria-controls="pane-game-ruta">
+            <span class="nz-tab-icon icon-ruta"><i class="bi bi-signpost-split-fill" aria-hidden="true"></i></span>
+            <span>
+              <span class="nz-tab-name">Ruta a Fábrica</span>
+              <span class="nz-tab-sub">Esquivá el barro</span>
+            </span>
+          </button>
+
+          <button type="button" class="nz-arcade-tab" data-arcade-tab="relampago" role="tab" aria-selected="false" aria-controls="pane-game-relampago">
+            <span class="nz-tab-icon icon-relampago"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i></span>
+            <span>
+              <span class="nz-tab-name">Cosecha Relámpago</span>
+              <span class="nz-tab-sub">Prioridad en 30 s</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- =========================================================
+             PANEL 1: ZAFRA NINJA
+             ========================================================= -->
+        <div id="pane-game-ninja" data-arcade-pane="ninja" role="tabpanel">
+          <div class="nz-game-card mx-auto">
+            <div class="nz-game-hud">
+              <div class="nz-hud-group">
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">Puntaje</span>
+                  <span id="game-score" class="nz-hud-value">0</span>
+                </div>
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">Récord</span>
+                  <span id="game-best" class="nz-hud-value text-champagne">0</span>
+                </div>
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">Tiempo</span>
+                  <span id="game-time" class="nz-hud-value">40 s</span>
+                </div>
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">Vidas</span>
+                  <div id="game-lives" class="nz-hud-lives" aria-label="3 de 3 vidas restantes">
+                    <i class="bi bi-shield-fill nz-life-icon" aria-hidden="true"></i>
+                    <i class="bi bi-shield-fill nz-life-icon" aria-hidden="true"></i>
+                    <i class="bi bi-shield-fill nz-life-icon" aria-hidden="true"></i>
+                  </div>
+                </div>
+              </div>
+
+              <button id="btn-game-sound" type="button" class="btn btn-sm btn-nz-sound" aria-pressed="true">
+                <i class="bi bi-volume-up-fill me-1" aria-hidden="true"></i>Sonido
+              </button>
+            </div>
+
+            <div class="nz-game-stage">
+              <canvas id="zafra-canvas" aria-label="Área de juego Zafra Ninja"></canvas>
+
+              <div id="game-overlay" class="nz-game-overlay">
+                <h2 id="game-overlay-title" class="nz-game-overlay-title mb-2">
+                  ¿Listo para cosechar?
+                </h2>
+                <p id="game-overlay-summary" class="nz-game-overlay-summary mb-3">
+                  Deslizá el dedo o arrastrá el mouse para cortar todas las cañas que puedas en 40 segundos, sumando combos sin tocar tormentas.
+                </p>
+
+                <div id="game-legend" class="nz-game-legend mb-4">
+                  <span class="nz-game-legend-pill pill-cane">
+                    <i class="bi bi-slash-circle-fill" aria-hidden="true"></i>Caña madura +10
+                  </span>
+                  <span class="nz-game-legend-pill pill-golden">
+                    <i class="bi bi-stars" aria-hidden="true"></i>Caña dorada +30 (+3 s)
+                  </span>
+                  <span class="nz-game-legend-pill pill-mud">
+                    <i class="bi bi-cloud-lightning-rain-fill" aria-hidden="true"></i>Barro/Tormenta -1 vida
+                  </span>
+                </div>
+
+                <button id="btn-game-start" type="button" class="btn btn-nz-primary btn-lg">
+                  <i class="bi bi-play-fill me-2" aria-hidden="true"></i>Jugar ahora
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             PANEL 2: PATIO AL LÍMITE
+             ========================================================= -->
+        <div id="pane-game-patio" data-arcade-pane="patio" class="d-none" role="tabpanel">
+          <div class="nz-game-card mx-auto">
+            <div class="nz-game-hud">
+              <div class="nz-hud-group">
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">USD ahorrados</span>
+                  <span id="patio-game-usd" class="nz-hud-value text-champagne">USD 0</span>
+                </div>
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">Récord</span>
+                  <span id="patio-game-best" class="nz-hud-value">USD 0</span>
+                </div>
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">Tiempo</span>
+                  <span id="patio-game-time" class="nz-hud-value">45 s</span>
+                </div>
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">Carros en patio</span>
+                  <span id="patio-game-cars" class="nz-hud-value">36</span>
+                </div>
+              </div>
+
+              <button id="patio-game-sound" type="button" class="btn btn-sm btn-nz-sound" aria-pressed="true">
+                <i class="bi bi-volume-up-fill me-1" aria-hidden="true"></i>Sonido
+              </button>
+            </div>
+
+            <div class="nz-patio-board">
+              <div class="nz-patio-meter-wrap">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                  <span class="small fw-semibold text-white">Nivel de caña en patio (la fábrica consume sin parar)</span>
+                  <span id="patio-meter-status" class="small fw-semibold text-champagne">Por encima del mínimo operativo</span>
+                </div>
+
+                <div class="nz-patio-meter-track">
+                  <div id="patio-meter-bar" class="nz-patio-meter-fill meter-safe" style="width: 72%;"></div>
+                  <div class="nz-patio-meter-line" title="Mínimo 30 carros">
+                    <span class="nz-patio-meter-tag">Mín. 30 carros</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="patio-lots-grid" class="nz-patio-lots-grid">
+                <!-- 6 lotes renderizados por js/game-patio.js -->
+              </div>
+
+              <p id="patio-feedback" class="nz-patio-feedback text-center mt-3 mb-0">
+                Tocá lotes maduros para enviar caña y cambiá a Reserva cuando llueva.
+              </p>
+
+              <div id="patio-overlay" class="nz-game-overlay">
+                <h2 id="patio-overlay-title" class="nz-game-overlay-title mb-2">
+                  Patio al Límite
+                </h2>
+                <p id="patio-overlay-summary" class="nz-game-overlay-summary mb-4">
+                  Tocá lotes maduros para sostener los 30 carros en patio, adelantá los de lluvia inminente y usá los lotes de Reserva cuando el suelo quede sin piso.
+                </p>
+                <button id="btn-patio-start" type="button" class="btn btn-nz-primary btn-lg">
+                  <i class="bi bi-play-fill me-2" aria-hidden="true"></i>Iniciar turno
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             PANEL 3: RUTA A FÁBRICA
+             ========================================================= -->
+        <div id="pane-game-ruta" data-arcade-pane="ruta" class="d-none" role="tabpanel">
+          <div class="nz-game-card mx-auto">
+            <div class="nz-game-hud">
+              <div class="nz-hud-group">
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">Puntaje</span>
+                  <span id="ruta-score" class="nz-hud-value">0</span>
+                </div>
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">Récord</span>
+                  <span id="ruta-best" class="nz-hud-value text-champagne">0</span>
+                </div>
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">Impurezas</span>
+                  <span id="ruta-mud" class="nz-hud-value">2 %</span>
+                </div>
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">Tiempo</span>
+                  <span id="ruta-time" class="nz-hud-value">40 s</span>
+                </div>
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">Vidas</span>
+                  <div id="ruta-lives" class="nz-hud-lives" aria-label="3 de 3 vidas restantes">
+                    <i class="bi bi-shield-fill nz-life-icon" aria-hidden="true"></i>
+                    <i class="bi bi-shield-fill nz-life-icon" aria-hidden="true"></i>
+                    <i class="bi bi-shield-fill nz-life-icon" aria-hidden="true"></i>
+                  </div>
+                </div>
+              </div>
+
+              <button id="ruta-sound" type="button" class="btn btn-sm btn-nz-sound" aria-pressed="true">
+                <i class="bi bi-volume-up-fill me-1" aria-hidden="true"></i>Sonido
+              </button>
+            </div>
+
+            <div class="nz-game-stage">
+              <canvas id="ruta-canvas" aria-label="Área de juego Ruta a Fábrica"></canvas>
+
+              <div id="ruta-overlay" class="nz-game-overlay">
+                <h2 id="ruta-overlay-title" class="nz-game-overlay-title mb-2">
+                  Ruta a Fábrica
+                </h2>
+                <p id="ruta-overlay-summary" class="nz-game-overlay-summary mb-4">
+                  Movete entre los 3 carriles (flechas, deslizando o con los botones de abajo) para juntar caña seca, sumar turbos y esquivar los pozos de barro.
+                </p>
+                <button id="btn-ruta-start" type="button" class="btn btn-nz-primary btn-lg">
+                  <i class="bi bi-play-fill me-2" aria-hidden="true"></i>Salir a ruta
+                </button>
+              </div>
+            </div>
+
+            <div class="nz-ruta-controls">
+              <button id="btn-ruta-left" type="button" class="btn btn-nz-lane" aria-label="Mover camión a la izquierda">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Izquierda
+              </button>
+              <button id="btn-ruta-right" type="button" class="btn btn-nz-lane" aria-label="Mover camión a la derecha">
+                Derecha <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =========================================================
+             PANEL 4: COSECHA RELÁMPAGO
+             ========================================================= -->
+        <div id="pane-game-relampago" data-arcade-pane="relampago" class="d-none" role="tabpanel">
+          <div class="nz-game-card mx-auto">
+            <div class="nz-game-hud">
+              <div class="nz-hud-group">
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">Puntaje</span>
+                  <span id="rel-score" class="nz-hud-value">0</span>
+                </div>
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">Récord</span>
+                  <span id="rel-best" class="nz-hud-value text-champagne">0</span>
+                </div>
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">Combo</span>
+                  <span id="rel-combo" class="nz-hud-value">x1</span>
+                </div>
+                <div class="nz-hud-item">
+                  <span class="nz-hud-label">Tiempo</span>
+                  <span id="rel-time" class="nz-hud-value">30 s</span>
+                </div>
+              </div>
+
+              <button id="rel-sound" type="button" class="btn btn-sm btn-nz-sound" aria-pressed="true">
+                <i class="bi bi-volume-up-fill me-1" aria-hidden="true"></i>Sonido
+              </button>
+            </div>
+
+            <div class="nz-rel-board">
+              <div id="rel-grid" class="nz-rel-grid">
+                <!-- 12 celdas generadas por js/game-relampago.js -->
+              </div>
+
+              <div id="rel-overlay" class="nz-game-overlay">
+                <h2 id="rel-overlay-title" class="nz-game-overlay-title mb-2">
+                  Cosecha Relámpago
+                </h2>
+                <p id="rel-overlay-summary" class="nz-game-overlay-summary mb-4">
+                  Tocá primero los lotes en Riesgo Alto (+25) y los Maduros (+10) en 30 segundos. Evitá tocar lotes Inmaduros (-10) o Sin piso (-15).
+                </p>
+                <button id="btn-rel-start" type="button" class="btn btn-nz-primary btn-lg">
+                  <i class="bi bi-lightning-fill me-2" aria-hidden="true"></i>Empezar 30 s
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER SOBRIO
+       ========================================================= -->
+  <footer class="nz-footer">
+    <div class="container">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 py-4">
+        <span class="small">NexoZafra · Caso Ingenio La Esperanza (Jujuy)</span>
+        <span class="small text-champagne">Presentado por Carpincho SW</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <!-- Controlador Arcade + Motores de los 4 Minijuegos -->
+  <script src="js/arcade.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/game-patio.js"></script>
+  <script src="js/game-ruta.js"></script>
+  <script src="js/game-relampago.js"></script>
+</body>
+</html>

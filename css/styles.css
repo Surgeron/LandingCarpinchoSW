@@ -1487,3 +1487,57 @@ body.intro-active {
 .nz-game-legend-pill.pill-mud i {
   color: #ff8c9b;
 }
+
+/* Página dedicada minijuego.html */
+.nz-game-page {
+  background-color: var(--bg-wine-deep);
+}
+
+.nz-game-page .nz-game-section {
+  border-top: 0;
+  padding-top: 6.2rem;
+  padding-bottom: 3.5rem;
+}
+
+.nz-game-page .nz-game-stage {
+  height: 460px;
+}
+
+@media (max-width: 575.98px) {
+  .nz-game-page .nz-game-stage {
+    height: 360px;
+  }
+}
+
+/* Franja compacta de acceso al minijuego en index.html */
+.nz-game-teaser {
+  background-color: var(--bg-wine-deep);
+  border-top: 1px solid rgba(230, 199, 181, 0.14);
+  padding: 1.5rem 0;
+  color: #ffffff;
+}
+
+.nz-game-teaser-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(54, 13, 25, 0.58);
+  border: 1px solid rgba(230, 199, 181, 0.22);
+  border-radius: 16px;
+  padding: 1rem 1.35rem;
+}
+
+.nz-game-teaser-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.nz-game-teaser-copy {
+  font-size: 0.9rem;
+  color: rgba(255, 243, 245, 0.78);
+}

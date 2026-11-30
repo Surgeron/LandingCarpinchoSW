@@ -78,7 +78,7 @@
               <a class="nav-link" href="#solucion">La solución</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#minijuego">Minijuego</a>
+              <a class="nav-link" href="minijuego.html">Zona Arcade</a>
             </li>
             <li class="nav-item ms-lg-2">
               <button id="nav-sim-rain" type="button" class="btn btn-sm btn-nz-nav">
@@ -688,84 +688,22 @@
     </section>
 
     <!-- =========================================================
-         SECCIÓN 5: MINIJUEGO ZAFRA NINJA (#minijuego)
+         ACCESO COMPACTO A LA ZONA ARCADE EN PÁGINA DEDICADA
          ========================================================= -->
-    <section id="minijuego" class="nz-game-section position-relative overflow-hidden">
+    <section class="nz-game-teaser" aria-label="Acceso a la Zona Arcade NexoZafra">
       <div class="container">
-        <div class="row justify-content-center text-center mb-4 reveal">
-          <div class="col-lg-8">
-            <span class="nz-eyebrow-pill nz-game-kicker mb-2">
-              <i class="bi bi-controller me-2" aria-hidden="true"></i>Zona interactiva · Expo
-            </span>
-            <h2 class="nz-game-title mt-2 mb-2">
-              Zafra Ninja: cortá la caña antes de la lluvia
-            </h2>
-            <p class="nz-game-subtitle mb-0">
-              Deslizá el dedo o arrastrá el mouse para cosechar la caña madura y esquivar las tormentas de barro.
+        <div class="nz-game-teaser-card">
+          <div>
+            <div class="nz-game-teaser-title">
+              <i class="bi bi-joystick text-champagne me-2" aria-hidden="true"></i>Zona Arcade NexoZafra (4 minijuegos)
+            </div>
+            <p class="nz-game-teaser-copy mb-0">
+              Probá Zafra Ninja, Patio al Límite, Ruta a Fábrica y Cosecha Relámpago en nuestra sala interactiva de expo.
             </p>
           </div>
-        </div>
-
-        <div class="nz-game-card mx-auto reveal">
-          <!-- Barra HUD -->
-          <div class="nz-game-hud">
-            <div class="nz-hud-group">
-              <div class="nz-hud-item">
-                <span class="nz-hud-label">Puntaje</span>
-                <span id="game-score" class="nz-hud-value">0</span>
-              </div>
-              <div class="nz-hud-item">
-                <span class="nz-hud-label">Récord</span>
-                <span id="game-best" class="nz-hud-value text-champagne">0</span>
-              </div>
-              <div class="nz-hud-item">
-                <span class="nz-hud-label">Tiempo</span>
-                <span id="game-time" class="nz-hud-value">40 s</span>
-              </div>
-              <div class="nz-hud-item">
-                <span class="nz-hud-label">Vidas</span>
-                <div id="game-lives" class="nz-hud-lives" aria-label="3 de 3 vidas restantes">
-                  <i class="bi bi-shield-fill nz-life-icon" aria-hidden="true"></i>
-                  <i class="bi bi-shield-fill nz-life-icon" aria-hidden="true"></i>
-                  <i class="bi bi-shield-fill nz-life-icon" aria-hidden="true"></i>
-                </div>
-              </div>
-            </div>
-
-            <button id="btn-game-sound" type="button" class="btn btn-sm btn-nz-sound" aria-pressed="true">
-              <i class="bi bi-volume-up-fill me-1" aria-hidden="true"></i>Sonido
-            </button>
-          </div>
-
-          <!-- Escenario Canvas + Overlay -->
-          <div class="nz-game-stage">
-            <canvas id="zafra-canvas" aria-label="Área de juego Zafra Ninja"></canvas>
-
-            <div id="game-overlay" class="nz-game-overlay">
-              <h3 id="game-overlay-title" class="nz-game-overlay-title mb-2">
-                ¿Listo para cosechar?
-              </h3>
-              <p id="game-overlay-summary" class="nz-game-overlay-summary mb-3">
-                Cortá todas las cañas que puedas en 40 segundos, sumá combos rápidos y cuidate de las tormentas de barro.
-              </p>
-
-              <div id="game-legend" class="nz-game-legend mb-4">
-                <span class="nz-game-legend-pill pill-cane">
-                  <i class="bi bi-slash-circle-fill" aria-hidden="true"></i>Caña madura +10
-                </span>
-                <span class="nz-game-legend-pill pill-golden">
-                  <i class="bi bi-stars" aria-hidden="true"></i>Caña dorada +30 (+3 s)
-                </span>
-                <span class="nz-game-legend-pill pill-mud">
-                  <i class="bi bi-cloud-lightning-rain-fill" aria-hidden="true"></i>Barro/Tormenta -1 vida
-                </span>
-              </div>
-
-              <button id="btn-game-start" type="button" class="btn btn-nz-primary btn-lg">
-                <i class="bi bi-play-fill me-2" aria-hidden="true"></i>Jugar ahora
-              </button>
-            </div>
-          </div>
+          <a href="minijuego.html" class="btn btn-nz-primary">
+            <i class="bi bi-controller me-2" aria-hidden="true"></i>Entrar a la Zona Arcade
+          </a>
         </div>
       </div>
     </section>
@@ -787,6 +725,5 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <!-- App Logic -->
   <script src="js/main.js"></script>
-  <script src="js/game.js"></script>
 </body>
 </html>

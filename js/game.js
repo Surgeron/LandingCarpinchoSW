@@ -24,6 +24,7 @@
     return;
   }
 
+  const arcade = window.NexoArcade || null;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const BEST_STORAGE_KEY = 'nz_zafra_ninja_best';
   const GAME_DURATION = 40;
@@ -36,11 +37,10 @@
   let rafId = null;
   let lastFrameTime = 0;
 
-  // Estado de audio sintetizado (Web Audio API)
-  let audioCtx = null;
-  let soundEnabled = true;
+  // Fallback local si arcade.js no estuviera presente
+  let localAudioCtx = null;
+  let localSoundEnabled = true;
 
-  // Estado de juego
   const state = {
     running: false,
     score: 0,
@@ -68,7 +68,7 @@
   };
 
   /* =========================================================
-     1. PERSISTENCIA DE RÉCORD Y AUDIO WEB API
+     1. RÉCORD Y AUDIO
      ========================================================= */
   function loadBestScore() {
     try {
@@ -87,32 +87,31 @@
     }
   }
 
-  function ensureAudioContext() {
-    if (!soundEnabled) {
+  function ensureAudio() {
+    if (arcade) {
+      return arcade.ensureAudioContext();
+    }
+    if (!localSoundEnabled) {
       return null;
     }
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) {
-        return null;
-      }
-      if (!audioCtx) {
-        audioCtx = new AudioCtx();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      return audioCtx;
+      if (!AudioCtx) return null;
+      if (!localAudioCtx) localAudioCtx = new AudioCtx();
+      if (localAudioCtx.state === 'suspended') localAudioCtx.resume();
+      return localAudioCtx;
     } catch {
       return null;
     }
   }
 
   function playTone(freqStart, freqEnd, duration, type = 'triangle', gainPeak = 0.08, delay = 0) {
-    const ac = ensureAudioContext();
-    if (!ac) {
+    if (arcade) {
+      arcade.playTone(freqStart, freqEnd, duration, type, gainPeak, delay);
       return;
     }
+    const ac = ensureAudio();
+    if (!ac) return;
     try {
       const now = ac.currentTime + delay;
       const osc = ac.createOscillator();
@@ -120,22 +119,23 @@
       osc.type = type;
       osc.frequency.setValueAtTime(freqStart, now);
       osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + duration);
-
       gain.gain.setValueAtTime(0.0001, now);
       gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
       osc.connect(gain);
       gain.connect(ac.destination);
       osc.start(now);
       osc.stop(now + duration + 0.02);
     } catch {
-      // Sin audio disponible
+      // Sin audio
     }
   }
 
   function playSliceSound(kind, comboLevel = 1) {
-    if (!soundEnabled) {
+    if (arcade && !arcade.isSoundEnabled()) {
+      return;
+    }
+    if (!arcade && !localSoundEnabled) {
       return;
     }
     if (kind === 'mud') {
@@ -155,9 +155,7 @@
      2. HUD Y OVERLAY
      ========================================================= */
   function updateLivesDisplay() {
-    if (!livesEl) {
-      return;
-    }
+    if (!livesEl) return;
     const icons = livesEl.querySelectorAll('.nz-life-icon');
     icons.forEach((icon, index) => {
       icon.classList.toggle('nz-life-lost', index >= state.lives);
@@ -172,18 +170,8 @@
     updateLivesDisplay();
   }
 
-  function updateSoundButton() {
-    if (!soundBtn) {
-      return;
-    }
-    soundBtn.setAttribute('aria-pressed', String(soundEnabled));
-    soundBtn.innerHTML = soundEnabled
-      ? '<i class="bi bi-volume-up-fill me-1" aria-hidden="true"></i>Sonido'
-      : '<i class="bi bi-volume-mute-fill me-1" aria-hidden="true"></i>Mudo';
-  }
-
   /* =========================================================
-     3. DIMENSIONAMIENTO HIDPI DEL CANVAS
+     3. DIMENSIONAMIENTO HIDPI
      ========================================================= */
   function resizeCanvas() {
     const rect = stageEl.getBoundingClientRect();
@@ -211,7 +199,7 @@
   }
 
   /* =========================================================
-     4. GEOMETRÍA Y FÍSICA DE ENTIDADES
+     4. GEOMETRÍA Y FÍSICA
      ========================================================= */
   function segmentCircleIntersects(ax, ay, bx, by, cx, cy, r) {
     const dx = bx - ax;
@@ -238,7 +226,7 @@
       const mudChance = Math.min(0.28, 0.17 + state.elapsed * 0.0025);
       if (roll < mudChance) {
         kind = 'mud';
-      } else if (roll < mudChance + 0.12) {
+      } else if (roll < mudChance + 0.13) {
         kind = 'golden';
       } else {
         kind = 'cane';
@@ -254,7 +242,6 @@
     const apexHeight = height * (0.62 + Math.random() * 0.25);
     const vy = -Math.sqrt(2 * gravity * apexHeight);
 
-    // Dirige ligeramente hacia el centro horizontal para evitar que salga por el borde
     const centerBias = (width * 0.5 - x) * (0.35 + Math.random() * 0.35);
     const vx = centerBias + (Math.random() - 0.5) * 90;
 
@@ -282,7 +269,6 @@
     let mudInWave = 0;
     for (let i = 0; i < count; i += 1) {
       let kind = null;
-      // Garantiza al menos una caña cuando salen varias cosas, evitando olas puras de barro
       if (i === 0 && count > 1 && Math.random() < 0.7) {
         kind = Math.random() < 0.14 ? 'golden' : 'cane';
       }
@@ -293,7 +279,6 @@
           entity.kind = 'cane';
         }
       }
-      // Leve desfase vertical para que la ola se sienta orgánica
       entity.y += i * 24;
       state.entities.push(entity);
     }
@@ -339,7 +324,7 @@
         state.comboX,
         state.comboY - 26,
         `COMBO x${state.comboCount}! +${bonus}`,
-        '#e6c7b5'
+        '#7dd3fc'
       );
       if (state.score > state.best) {
         state.best = state.score;
@@ -363,8 +348,8 @@
         state.shakeStrength = 8;
       }
       playSliceSound('mud');
-      spawnParticles(entity.x, entity.y, ['#dc2b4a', '#561325', '#785a5e'], 18);
-      addPopup(entity.x, entity.y - 12, '¡Tormenta! -1 vida', '#ff8c9b');
+      spawnParticles(entity.x, entity.y, ['#38bdf8', '#facc15', '#475569'], 18);
+      addPopup(entity.x, entity.y - 12, '¡Tormenta! -1 vida', '#fda4af');
       updateHud();
 
       if (state.lives <= 0) {
@@ -373,7 +358,6 @@
       return;
     }
 
-    // Caña cortada (normal o dorada)
     state.canesCut += 1;
     const isGolden = entity.kind === 'golden';
     const points = isGolden ? 30 : 10;
@@ -383,7 +367,6 @@
       state.timeLeft = Math.min(GAME_DURATION + 12, state.timeLeft + 3);
     }
 
-    // Gestión de combos en ventana de 140 ms
     state.comboCount += 1;
     state.comboTimer = COMBO_WINDOW_MS / 1000;
     state.comboX = entity.x;
@@ -399,7 +382,6 @@
 
     playSliceSound(entity.kind, state.comboCount);
 
-    // Mitades que salen despedidas
     const perpX = Math.cos(sliceAngle + Math.PI * 0.5);
     const perpY = Math.sin(sliceAngle + Math.PI * 0.5);
     [-1, 1].forEach((dir) => {
@@ -418,47 +400,45 @@
     });
 
     if (isGolden) {
-      spawnParticles(entity.x, entity.y, ['#f8df9c', '#e6c7b5', '#ffffff'], 20);
-      addPopup(entity.x, entity.y - 10, '+30 pts · +3 s', '#f8df9c');
+      spawnParticles(entity.x, entity.y, ['#fde047', '#ffd166', '#ffffff'], 20);
+      addPopup(entity.x, entity.y - 10, '+30 pts · +3 s', '#fde047');
     } else {
-      spawnParticles(entity.x, entity.y, ['#d7e67c', '#b7cf52', '#e6c7b5'], 13);
-      addPopup(entity.x, entity.y - 10, '+10', '#e6c7b5');
+      spawnParticles(entity.x, entity.y, ['#d8f576', '#9ee347', '#4ade80'], 13);
+      addPopup(entity.x, entity.y - 10, '+10', '#d8f576');
     }
 
     updateHud();
   }
 
   /* =========================================================
-     5. DIBUJO VECTORIAL EN CANVAS
+     5. DIBUJO VECTORIAL VIBRANTE EN CANVAS
      ========================================================= */
   function drawBackground() {
     const grad = ctx.createLinearGradient(0, 0, 0, height);
-    grad.addColorStop(0, '#240911');
-    grad.addColorStop(0.6, '#1a060d');
-    grad.addColorStop(1, '#14060a');
+    grad.addColorStop(0, '#16213e');
+    grad.addColorStop(0.45, '#193228');
+    grad.addColorStop(1, '#11221b');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, width, height);
 
-    // Resplandor radial bordó central
     const glow = ctx.createRadialGradient(
       width * 0.5,
-      height * 0.42,
+      height * 0.38,
       20,
       width * 0.5,
-      height * 0.42,
+      height * 0.38,
       Math.max(width, height) * 0.65
     );
-    glow.addColorStop(0, 'rgba(184, 29, 56, 0.16)');
-    glow.addColorStop(1, 'rgba(20, 6, 10, 0)');
+    glow.addColorStop(0, 'rgba(56, 189, 248, 0.14)');
+    glow.addColorStop(1, 'rgba(17, 34, 27, 0)');
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, width, height);
 
-    // Líneas topográficas sutiles coherentes con el Hero
     ctx.save();
-    ctx.strokeStyle = 'rgba(230, 199, 181, 0.08)';
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(190, 242, 100, 0.1)';
+    ctx.lineWidth = 1.2;
     for (let i = 0; i < 4; i += 1) {
-      const baseY = height * (0.24 + i * 0.18);
+      const baseY = height * (0.26 + i * 0.18);
       ctx.beginPath();
       ctx.moveTo(0, baseY);
       ctx.bezierCurveTo(
@@ -483,20 +463,19 @@
     ctx.translate(0, yOffset);
 
     if (isGolden) {
-      ctx.shadowColor = 'rgba(248, 223, 156, 0.72)';
-      ctx.shadowBlur = 16;
+      ctx.shadowColor = 'rgba(255, 209, 102, 0.85)';
+      ctx.shadowBlur = 18;
     }
 
-    // Tallo principal redondeado
     const bodyGrad = ctx.createLinearGradient(-stalkW * 0.5, 0, stalkW * 0.5, 0);
     if (isGolden) {
-      bodyGrad.addColorStop(0, '#c89b3c');
-      bodyGrad.addColorStop(0.5, '#fae4a6');
-      bodyGrad.addColorStop(1, '#b68329');
+      bodyGrad.addColorStop(0, '#d97706');
+      bodyGrad.addColorStop(0.5, '#fef08a');
+      bodyGrad.addColorStop(1, '#ca8a04');
     } else {
-      bodyGrad.addColorStop(0, '#7e9932');
-      bodyGrad.addColorStop(0.45, '#cfe36b');
-      bodyGrad.addColorStop(1, '#688026');
+      bodyGrad.addColorStop(0, '#65a30d');
+      bodyGrad.addColorStop(0.45, '#d8f576');
+      bodyGrad.addColorStop(1, '#4d7c0f');
     }
 
     ctx.fillStyle = bodyGrad;
@@ -505,13 +484,11 @@
     ctx.fill();
     ctx.shadowBlur = 0;
 
-    // Borde sutil
-    ctx.strokeStyle = isGolden ? 'rgba(255, 248, 220, 0.7)' : 'rgba(230, 199, 181, 0.35)';
+    ctx.strokeStyle = isGolden ? 'rgba(255, 251, 235, 0.85)' : 'rgba(236, 252, 203, 0.55)';
     ctx.lineWidth = 1.2;
     ctx.stroke();
 
-    // Nudos de la caña
-    ctx.strokeStyle = isGolden ? '#8e6118' : '#4a5a19';
+    ctx.strokeStyle = isGolden ? '#92400e' : '#365314';
     ctx.lineWidth = 2;
     const nodes = halfSide === 0 ? [-18, 0, 18] : [0];
     nodes.forEach((ny) => {
@@ -521,9 +498,8 @@
       ctx.stroke();
     });
 
-    // Hojas finas solo en caña entera o mitad superior
     if (halfSide <= 0) {
-      ctx.fillStyle = isGolden ? '#f3d484' : '#96b93c';
+      ctx.fillStyle = isGolden ? '#fde047' : '#84cc16';
       ctx.beginPath();
       ctx.moveTo(stalkW * 0.45, -stalkH * 0.25);
       ctx.quadraticCurveTo(stalkW * 1.9, -stalkH * 0.48, stalkW * 1.55, -stalkH * 0.06);
@@ -540,15 +516,14 @@
     ctx.save();
     ctx.scale(pulse, pulse);
 
-    // Halo de advertencia rojo carmesí
-    ctx.fillStyle = 'rgba(220, 43, 74, 0.24)';
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.24)';
     ctx.beginPath();
-    ctx.arc(0, 0, 34, 0, Math.PI * 2);
+    ctx.arc(0, 0, 35, 0, Math.PI * 2);
     ctx.fill();
 
-    // Nube tormentosa oscura
-    ctx.fillStyle = '#2c171d';
-    ctx.strokeStyle = '#dc2b4a';
+    // Nube azul acero tormentosa
+    ctx.fillStyle = '#1e3a5f';
+    ctx.strokeStyle = '#38bdf8';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(-11, 2, 13, 0, Math.PI * 2);
@@ -558,11 +533,23 @@
     ctx.fill();
     ctx.stroke();
 
-    // Gotas de lluvia / barro debajo
-    ctx.strokeStyle = '#ff9aa8';
+    // Rayo amarillo en el centro
+    ctx.fillStyle = '#facc15';
+    ctx.beginPath();
+    ctx.moveTo(2, -3);
+    ctx.lineTo(-5, 8);
+    ctx.lineTo(0, 8);
+    ctx.lineTo(-3, 18);
+    ctx.lineTo(6, 5);
+    ctx.lineTo(1, 5);
+    ctx.closePath();
+    ctx.fill();
+
+    // Gotas celestes
+    ctx.strokeStyle = '#7dd3fc';
     ctx.lineWidth = 2;
     ctx.lineCap = 'round';
-    [-10, 0, 10].forEach((gx) => {
+    [-12, 11].forEach((gx) => {
       ctx.beginPath();
       ctx.moveTo(gx, 18);
       ctx.lineTo(gx - 3, 26);
@@ -583,12 +570,10 @@
 
     drawBackground();
 
-    // Entidades activas
     state.entities.forEach((entity) => {
       ctx.save();
       ctx.translate(entity.x, entity.y);
       ctx.rotate(entity.rot);
-
       if (entity.kind === 'mud') {
         drawMudStorm(entity.pulsePhase);
       } else {
@@ -597,7 +582,6 @@
       ctx.restore();
     });
 
-    // Mitades cortadas
     state.halves.forEach((half) => {
       ctx.save();
       ctx.globalAlpha = Math.max(0, Math.min(1, half.life));
@@ -607,7 +591,6 @@
       ctx.restore();
     });
 
-    // Partículas
     state.particles.forEach((p) => {
       ctx.save();
       ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
@@ -618,7 +601,6 @@
       ctx.restore();
     });
 
-    // Estela de corte (Blade trail)
     if (state.trail.length > 1) {
       for (let i = 1; i < state.trail.length; i += 1) {
         const p0 = state.trail[i - 1];
@@ -627,14 +609,14 @@
 
         ctx.save();
         ctx.lineCap = 'round';
-        ctx.strokeStyle = `rgba(220, 43, 74, ${alpha * 0.75})`;
+        ctx.strokeStyle = `rgba(56, 189, 248, ${alpha * 0.78})`;
         ctx.lineWidth = 10 * alpha;
         ctx.beginPath();
         ctx.moveTo(p0.x, p0.y);
         ctx.lineTo(p1.x, p1.y);
         ctx.stroke();
 
-        ctx.strokeStyle = `rgba(255, 240, 230, ${alpha})`;
+        ctx.strokeStyle = `rgba(254, 249, 195, ${alpha})`;
         ctx.lineWidth = 3.5 * alpha;
         ctx.beginPath();
         ctx.moveTo(p0.x, p0.y);
@@ -644,7 +626,6 @@
       }
     }
 
-    // Textos flotantes (+10, Combo, ¡Tormenta!)
     ctx.save();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -652,7 +633,7 @@
       const alpha = Math.max(0, pop.life / pop.maxLife);
       ctx.globalAlpha = alpha;
       ctx.font = '700 17px "JetBrains Mono", Consolas, monospace';
-      ctx.fillStyle = 'rgba(20, 6, 10, 0.85)';
+      ctx.fillStyle = 'rgba(10, 20, 16, 0.88)';
       ctx.fillText(pop.text, pop.x + 1, pop.y + 1);
       ctx.fillStyle = pop.color;
       ctx.fillText(pop.text, pop.x, pop.y);
@@ -663,7 +644,7 @@
   }
 
   /* =========================================================
-     6. LOOP DE ACTUALIZACIÓN Y CONTROL DE PARTIDA
+     6. LOOP Y CONTROL DE PARTIDA
      ========================================================= */
   function step(dt) {
     state.elapsed += dt;
@@ -680,7 +661,6 @@
       }
     }
 
-    // Generador de olas progresivo
     state.spawnTimer -= dt;
     if (state.spawnTimer <= 0 && state.timeLeft > 0.6) {
       spawnWave();
@@ -688,7 +668,6 @@
       state.spawnTimer = baseInterval + Math.random() * 0.35;
     }
 
-    // Actualiza entidades activas
     for (let i = state.entities.length - 1; i >= 0; i -= 1) {
       const e = state.entities[i];
       e.x += e.vx * dt;
@@ -702,7 +681,6 @@
       }
     }
 
-    // Actualiza mitades
     for (let i = state.halves.length - 1; i >= 0; i -= 1) {
       const h = state.halves[i];
       h.x += h.vx * dt;
@@ -715,7 +693,6 @@
       }
     }
 
-    // Actualiza partículas
     for (let i = state.particles.length - 1; i >= 0; i -= 1) {
       const p = state.particles[i];
       p.x += p.vx * dt;
@@ -727,7 +704,6 @@
       }
     }
 
-    // Actualiza estela de corte
     for (let i = state.trail.length - 1; i >= 0; i -= 1) {
       state.trail[i].life -= dt;
       if (state.trail[i].life <= 0) {
@@ -735,7 +711,6 @@
       }
     }
 
-    // Actualiza textos flotantes
     for (let i = state.popups.length - 1; i >= 0; i -= 1) {
       const pop = state.popups[i];
       pop.y -= 36 * dt;
@@ -773,7 +748,7 @@
   }
 
   function startGame() {
-    ensureAudioContext();
+    ensureAudio();
     resizeCanvas();
 
     state.running = true;
@@ -843,8 +818,36 @@
     }
   }
 
+  function stopGame() {
+    if (!state.running) {
+      return;
+    }
+    state.running = false;
+    state.pointerDown = false;
+    state.activePointerId = null;
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    drawBackground();
+    if (overlayTitleEl) {
+      overlayTitleEl.textContent = '¿Listo para cosechar?';
+    }
+    if (overlaySummaryEl) {
+      overlaySummaryEl.textContent =
+        'Deslizá el dedo o arrastrá el mouse para cortar todas las cañas que puedas en 40 segundos, sumando combos sin tocar tormentas.';
+    }
+    if (startBtn) {
+      startBtn.innerHTML =
+        '<i class="bi bi-play-fill me-2" aria-hidden="true"></i>Jugar ahora';
+    }
+    if (overlayEl) {
+      overlayEl.classList.remove('is-hidden');
+    }
+  }
+
   /* =========================================================
-     7. POINTER EVENTS (MOUSE Y TÁCTIL UNIFICADO)
+     7. POINTER EVENTS
      ========================================================= */
   function getCanvasCoords(event) {
     const rect = canvas.getBoundingClientRect();
@@ -857,16 +860,13 @@
   function processSliceSegment(prev, curr) {
     const dx = curr.x - prev.x;
     const dy = curr.y - prev.y;
-    const distSq = dx * dx + dy * dy;
-    if (distSq < 4) {
+    if (dx * dx + dy * dy < 4) {
       return;
     }
     const sliceAngle = Math.atan2(dy, dx);
 
     state.entities.forEach((entity) => {
-      if (entity.sliced) {
-        return;
-      }
+      if (entity.sliced) return;
       if (segmentCircleIntersects(prev.x, prev.y, curr.x, curr.y, entity.x, entity.y, entity.hitRadius)) {
         handleEntitySliced(entity, sliceAngle);
       }
@@ -874,17 +874,15 @@
   }
 
   canvas.addEventListener('pointerdown', (event) => {
-    if (!state.running) {
-      return;
-    }
-    ensureAudioContext();
+    if (!state.running) return;
+    ensureAudio();
     state.pointerDown = true;
     state.activePointerId = event.pointerId;
     if (canvas.setPointerCapture) {
       try {
         canvas.setPointerCapture(event.pointerId);
       } catch {
-        // Ignora si el navegador no soporta captura en este evento
+        // Ignora
       }
     }
     const pt = getCanvasCoords(event);
@@ -919,24 +917,29 @@
   canvas.addEventListener('pointercancel', releasePointer);
 
   /* =========================================================
-     8. INICIALIZACIÓN
+     8. INICIALIZACIÓN Y REGISTRO ARCADE
      ========================================================= */
   state.best = loadBestScore();
   updateHud();
-  updateSoundButton();
   resizeCanvas();
 
   if (startBtn) {
     startBtn.addEventListener('click', startGame);
   }
 
-  if (soundBtn) {
+  if (arcade) {
+    arcade.bindSoundButton(soundBtn);
+    arcade.register('ninja', {
+      stop: stopGame,
+      resize: resizeCanvas,
+    });
+  } else if (soundBtn) {
     soundBtn.addEventListener('click', () => {
-      soundEnabled = !soundEnabled;
-      updateSoundButton();
-      if (soundEnabled) {
-        ensureAudioContext();
-      }
+      localSoundEnabled = !localSoundEnabled;
+      soundBtn.setAttribute('aria-pressed', String(localSoundEnabled));
+      soundBtn.innerHTML = localSoundEnabled
+        ? '<i class="bi bi-volume-up-fill me-1" aria-hidden="true"></i>Sonido'
+        : '<i class="bi bi-volume-mute-fill me-1" aria-hidden="true"></i>Mudo';
     });
   }
 })();
