@@ -1268,4 +1268,222 @@ body.intro-active {
     width: 180px !important;
     opacity: 1 !important;
   }
+
+  .nz-game-overlay {
+    transition: none !important;
+  }
+}
+
+/* =========================================================
+   9. MINIJUEGO ZAFRA NINJA (#minijuego)
+   ========================================================= */
+.nz-game-section {
+  background: linear-gradient(180deg, var(--bg-wine-deep) 0%, #1a070d 52%, var(--bg-wine-deep) 100%);
+  border-top: 1px solid rgba(230, 199, 181, 0.14);
+  padding-top: 4.5rem;
+  padding-bottom: 5rem;
+  color: #ffffff;
+}
+
+.nz-game-kicker {
+  background: rgba(86, 19, 37, 0.72);
+  border-color: rgba(230, 199, 181, 0.28);
+  color: var(--accent-champagne);
+}
+
+.nz-game-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.04;
+  color: #ffffff;
+}
+
+.nz-game-subtitle {
+  font-size: 1.02rem;
+  color: rgba(255, 243, 245, 0.78);
+}
+
+.nz-game-card {
+  max-width: 920px;
+  background: linear-gradient(180deg, rgba(54, 13, 25, 0.92) 0%, rgba(20, 6, 10, 0.96) 100%);
+  border: 1px solid rgba(230, 199, 181, 0.24);
+  border-radius: 22px;
+  padding: 1.2rem;
+  box-shadow:
+    0 24px 55px rgba(8, 2, 4, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.nz-game-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.95rem;
+  margin-bottom: 0.9rem;
+  background: rgba(20, 6, 10, 0.62);
+  border: 1px solid rgba(230, 199, 181, 0.16);
+  border-radius: 14px;
+}
+
+.nz-hud-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.nz-hud-item {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.nz-hud-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(230, 199, 181, 0.76);
+}
+
+.nz-hud-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.nz-hud-lives {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-top: 0.12rem;
+}
+
+.nz-life-icon {
+  font-size: 1rem;
+  color: var(--accent-crimson-bright);
+  transition: opacity 0.22s ease, transform 0.22s ease, color 0.22s ease;
+}
+
+.nz-life-icon.nz-life-lost {
+  opacity: 0.25;
+  color: rgba(255, 245, 246, 0.45);
+  transform: scale(0.86);
+}
+
+.btn-nz-sound {
+  color: var(--accent-champagne);
+  background: rgba(86, 19, 37, 0.55);
+  border: 1px solid rgba(230, 199, 181, 0.26);
+  border-radius: 999px;
+  padding: 0.36rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-nz-sound:hover,
+.btn-nz-sound:focus-visible {
+  color: #ffffff;
+  background: rgba(184, 29, 56, 0.42);
+  border-color: var(--accent-champagne);
+}
+
+.nz-game-stage {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(230, 199, 181, 0.2);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (max-width: 575.98px) {
+  .nz-game-stage {
+    height: 360px;
+  }
+}
+
+#zafra-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.nz-game-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(20, 6, 10, 0.84);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.nz-game-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.nz-game-overlay-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: #ffffff;
+}
+
+.nz-game-overlay-summary {
+  max-width: 34rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: rgba(255, 243, 245, 0.84);
+}
+
+.nz-game-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.nz-game-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(54, 13, 25, 0.82);
+  border: 1px solid rgba(230, 199, 181, 0.22);
+  color: rgba(255, 245, 246, 0.92);
+}
+
+.nz-game-legend-pill.pill-cane i {
+  color: #cfe36b;
+}
+
+.nz-game-legend-pill.pill-golden i {
+  color: #fae4a6;
+}
+
+.nz-game-legend-pill.pill-mud i {
+  color: #ff8c9b;
 }
