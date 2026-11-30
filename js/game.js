@@ -6,6 +6,7 @@
   const overlayEl = document.getElementById('game-overlay');
   const overlayTitleEl = document.getElementById('game-overlay-title');
   const overlaySummaryEl = document.getElementById('game-overlay-summary');
+  const rulesEl = document.getElementById('ninja-rules');
   const legendEl = document.getElementById('game-legend');
   const startBtn = document.getElementById('btn-game-start');
   const soundBtn = document.getElementById('btn-game-sound');
@@ -806,6 +807,9 @@
         `Combo máx.: <strong>x${Math.max(1, state.maxCombo)}</strong> · ` +
         `<span class="text-champagne">~${cartsEstimated} carros abastecidos</span>`;
     }
+    if (rulesEl) {
+      rulesEl.classList.add('d-none');
+    }
     if (legendEl) {
       legendEl.classList.remove('d-none');
     }
@@ -835,7 +839,10 @@
     }
     if (overlaySummaryEl) {
       overlaySummaryEl.textContent =
-        'Deslizá el dedo o arrastrá el mouse para cortar todas las cañas que puedas en 40 segundos, sumando combos sin tocar tormentas.';
+        'Cosechá las cañas en el aire durante 40 segundos antes de que lleguen las tormentas.';
+    }
+    if (rulesEl) {
+      rulesEl.classList.remove('d-none');
     }
     if (startBtn) {
       startBtn.innerHTML =

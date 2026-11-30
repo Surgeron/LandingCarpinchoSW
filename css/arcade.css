@@ -107,30 +107,141 @@
   max-width: 960px;
 }
 
+/* Bloque breve de reglas en los 4 overlays */
+.nz-rules-box {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-align: left;
+  background: rgba(36, 12, 22, 0.72);
+  border: 1px solid rgba(230, 199, 181, 0.22);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+}
+
+.nz-rules-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  line-height: 1.42;
+  color: rgba(255, 245, 246, 0.9);
+}
+
+.nz-rules-item i {
+  font-size: 0.95rem;
+  margin-top: 0.12rem;
+  flex-shrink: 0;
+}
+
 /* =========================================================
-   JUEGO 2: PATIO AL LÍMITE
+   JUEGO 2: PATIO AL LÍMITE (ESCENARIO DE CAMPO INMERSIVO)
    ========================================================= */
 .nz-patio-board {
   position: relative;
   border-radius: 16px;
-  background: linear-gradient(180deg, #11241c 0%, #15222b 100%);
-  border: 1px solid rgba(94, 234, 212, 0.22);
-  padding: 1.1rem;
-  min-height: 440px;
+  overflow: hidden;
+  background: #231810;
+  border: 1px solid rgba(230, 199, 181, 0.25);
+  min-height: 480px;
+}
+
+/* Cielo diurno con cerros de Jujuy + Ingenio */
+.nz-field-sky {
+  position: relative;
+  padding: 0.95rem 1.05rem 1.75rem;
+  background: linear-gradient(180deg, #0ea5e9 0%, #7dd3fc 62%, #fef08a 100%);
+  transition: background 0.45s ease;
+  overflow: hidden;
+}
+
+.nz-patio-board.is-stormy .nz-field-sky {
+  background: linear-gradient(180deg, #1e293b 0%, #334155 65%, #475569 100%);
+}
+
+.nz-field-rain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background-image: repeating-linear-gradient(
+    -75deg,
+    rgba(186, 230, 253, 0.35) 0,
+    rgba(186, 230, 253, 0.35) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+  transition: opacity 0.35s ease;
+}
+
+.nz-patio-board.is-stormy .nz-field-rain {
+  opacity: 1;
+  animation: fieldRainFall 0.45s linear infinite;
+}
+
+@keyframes fieldRainFall {
+  from { background-position: 0 0; }
+  to { background-position: -18px 36px; }
+}
+
+.nz-field-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  pointer-events: none;
+}
+
+.nz-field-hills {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.nz-field-mill {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 6px;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  color: #1f2937;
+  pointer-events: none;
+}
+
+.nz-mill-smoke {
+  position: absolute;
+  top: -12px;
+  right: 9px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  animation: millSmoke 1.9s ease-out infinite;
+}
+
+@keyframes millSmoke {
+  0% { transform: translate(0, 0) scale(0.7); opacity: 0.75; }
+  100% { transform: translate(12px, -18px) scale(1.7); opacity: 0; }
 }
 
 .nz-patio-meter-wrap {
-  background: rgba(10, 20, 16, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  position: relative;
+  z-index: 1;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 12px;
-  padding: 0.85rem 1rem;
-  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
 }
 
 .nz-patio-meter-track {
   position: relative;
   height: 16px;
-  margin-top: 1.45rem;
+  margin-top: 1.4rem;
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -180,6 +291,71 @@
   white-space: nowrap;
 }
 
+/* Camino rural entre lotes y fábrica */
+.nz-field-road {
+  position: relative;
+  height: 34px;
+  background: linear-gradient(180deg, #6b4423 0%, #523218 100%);
+  border-top: 2px solid #85582f;
+  border-bottom: 2px solid #3d2410;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 0.85rem;
+}
+
+.nz-field-road::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 2px dashed rgba(253, 230, 138, 0.45);
+  pointer-events: none;
+}
+
+.nz-road-label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fef3c7;
+  background: rgba(41, 21, 11, 0.78);
+  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+}
+
+.nz-road-truck {
+  position: absolute;
+  left: 12%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nz-road-truck.is-dispatching {
+  animation: truckDispatch 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes truckDispatch {
+  0% { left: 10%; opacity: 0; }
+  18% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 86%; opacity: 0; }
+}
+
+/* Suelo de finca y surcos de caña */
+.nz-field-ground {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(101, 163, 13, 0.14), transparent 50%),
+    linear-gradient(180deg, #3b2818 0%, #27190e 100%);
+  padding: 1rem 1.05rem 0.9rem;
+}
+
 .nz-patio-lots-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -198,7 +374,7 @@
   flex-direction: column;
   justify-content: space-between;
   text-align: left;
-  min-height: 122px;
+  min-height: 118px;
   padding: 0.85rem;
   border-radius: 14px;
   border: 2px solid transparent;
@@ -206,6 +382,7 @@
   cursor: pointer;
   transition: transform 0.14s ease, filter 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
   user-select: none;
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.22);
 }
 
 .nz-lot-tile:hover:not(:disabled) {
@@ -217,32 +394,73 @@
   transform: scale(0.97);
 }
 
+/* Surcos verdes de caña madura */
 .nz-lot-tile.lot-ready {
-  background: linear-gradient(145deg, #14532d 0%, #166534 100%);
+  background-color: #166534;
+  background-image: repeating-linear-gradient(
+    -12deg,
+    rgba(74, 222, 128, 0.18) 0,
+    rgba(74, 222, 128, 0.18) 6px,
+    rgba(20, 83, 45, 0.52) 6px,
+    rgba(20, 83, 45, 0.52) 14px
+  );
   border-color: #4ade80;
 }
 
+/* Surcos bajo alerta de lluvia */
 .nz-lot-tile.lot-urgent {
-  background: linear-gradient(145deg, #78350f 0%, #0369a1 100%);
-  border-color: #facc15;
-  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.28);
+  background-color: #92400e;
+  background-image: repeating-linear-gradient(
+    -12deg,
+    rgba(250, 204, 21, 0.22) 0,
+    rgba(250, 204, 21, 0.22) 6px,
+    rgba(3, 105, 161, 0.55) 6px,
+    rgba(3, 105, 161, 0.55) 14px
+  );
+  border-color: #fde047;
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.3), inset 0 -6px 0 rgba(0, 0, 0, 0.24);
 }
 
+/* Suelo embarrado sin piso */
 .nz-lot-tile.lot-flooded {
-  background: linear-gradient(145deg, #451a03 0%, #29150b 100%);
-  border-color: #92400e;
-  opacity: 0.88;
+  background-color: #2c1609;
+  background-image: radial-gradient(circle at 75% 32%, rgba(56, 189, 248, 0.22) 0 18px, transparent 22px),
+    repeating-linear-gradient(
+      -12deg,
+      rgba(120, 53, 15, 0.45) 0,
+      rgba(120, 53, 15, 0.45) 6px,
+      rgba(41, 21, 11, 0.78) 6px,
+      rgba(41, 21, 11, 0.78) 14px
+    );
+  border-color: #b45309;
+  opacity: 0.92;
 }
 
+/* Reserva bien drenada con drenaje marcado */
 .nz-lot-tile.lot-reserve {
-  background: linear-gradient(145deg, #115e59 0%, #0f766e 100%);
+  background-color: #0f766e;
+  background-image: repeating-linear-gradient(
+    -12deg,
+    rgba(94, 234, 212, 0.22) 0,
+    rgba(94, 234, 212, 0.22) 6px,
+    rgba(17, 94, 89, 0.58) 6px,
+    rgba(17, 94, 89, 0.58) 14px
+  );
   border-color: #5eead4;
 }
 
+/* Rastrojo tras cosecha */
 .nz-lot-tile.lot-cooldown {
-  background: rgba(30, 41, 59, 0.8);
-  border-color: rgba(148, 163, 184, 0.35);
-  opacity: 0.72;
+  background-color: #3f2e1d;
+  background-image: repeating-linear-gradient(
+    -12deg,
+    rgba(217, 119, 6, 0.14) 0,
+    rgba(217, 119, 6, 0.14) 5px,
+    rgba(41, 29, 18, 0.65) 5px,
+    rgba(41, 29, 18, 0.65) 13px
+  );
+  border-color: rgba(230, 199, 181, 0.28);
+  opacity: 0.78;
   cursor: default;
 }
 
@@ -449,7 +667,14 @@
   .nz-arcade-tab,
   .nz-lot-tile,
   .nz-rel-cell,
-  .nz-patio-meter-fill {
+  .nz-patio-meter-fill,
+  .nz-field-sky {
     transition: none !important;
+  }
+
+  .nz-patio-board.is-stormy .nz-field-rain,
+  .nz-mill-smoke,
+  .nz-road-truck.is-dispatching {
+    animation: none !important;
   }
 }

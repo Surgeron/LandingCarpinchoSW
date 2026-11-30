@@ -7,6 +7,8 @@
   const carsEl = document.getElementById('patio-game-cars');
   const soundBtn = document.getElementById('patio-game-sound');
 
+  const boardEl = document.getElementById('patio-board');
+  const roadTruckEl = document.getElementById('patio-road-truck');
   const meterBarEl = document.getElementById('patio-meter-bar');
   const meterStatusEl = document.getElementById('patio-meter-status');
   const lotsGridEl = document.getElementById('patio-lots-grid');
@@ -15,6 +17,7 @@
   const overlayEl = document.getElementById('patio-overlay');
   const overlayTitleEl = document.getElementById('patio-overlay-title');
   const overlaySummaryEl = document.getElementById('patio-overlay-summary');
+  const rulesEl = document.getElementById('patio-rules');
   const startBtn = document.getElementById('btn-patio-start');
 
   if (!lotsGridEl || !startBtn) {
@@ -136,7 +139,16 @@
     }));
   }
 
+  function dispatchRoadTruck() {
+    if (!roadTruckEl) return;
+    roadTruckEl.classList.remove('is-dispatching');
+    void roadTruckEl.offsetWidth;
+    roadTruckEl.classList.add('is-dispatching');
+  }
+
   function renderLots() {
+    let hasStorm = false;
+
     state.lots.forEach((lot, idx) => {
       const ui = lotEls[idx];
       if (!ui) return;
@@ -150,6 +162,7 @@
         ui.status.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i>Listo para cosechar';
         ui.track.style.visibility = 'hidden';
       } else if (lot.status === 'urgent') {
+        hasStorm = true;
         ui.btn.classList.add('lot-urgent');
         ui.badge.textContent = '+9 · +USD 450';
         ui.status.innerHTML = '<i class="bi bi-cloud-rain-heavy-fill me-1"></i>¡Lluvia! Adelantar ya';
@@ -157,6 +170,7 @@
         const pct = Math.max(0, Math.min(100, (lot.timer / lot.maxTimer) * 100));
         ui.bar.style.width = `${pct}%`;
       } else if (lot.status === 'flooded') {
+        hasStorm = true;
         ui.btn.classList.add('lot-flooded');
         ui.badge.textContent = 'Bloqueado';
         ui.status.innerHTML = `<i class="bi bi-slash-circle-fill me-1"></i>Sin piso (${Math.ceil(lot.timer)} s)`;
@@ -178,6 +192,10 @@
         ui.bar.style.width = `${pct}%`;
       }
     });
+
+    if (boardEl) {
+      boardEl.classList.toggle('is-stormy', state.running && hasStorm);
+    }
   }
 
   function updateHudAndMeter() {
@@ -272,6 +290,7 @@
       saveBest(state.bestUsd);
     }
 
+    dispatchRoadTruck();
     updateHudAndMeter();
     renderLots();
   }
@@ -408,6 +427,12 @@
         `Carros enviados: <strong>${state.carsSent}</strong> · ` +
         `Cortes adelantados: <strong>${state.urgentSaved}</strong>`;
     }
+    if (boardEl) {
+      boardEl.classList.remove('is-stormy');
+    }
+    if (rulesEl) {
+      rulesEl.classList.add('d-none');
+    }
     if (startBtn) {
       startBtn.innerHTML =
         '<i class="bi bi-arrow-repeat me-2" aria-hidden="true"></i>Jugar otro turno';
@@ -426,10 +451,16 @@
     }
     resetLots();
     renderLots();
+    if (boardEl) {
+      boardEl.classList.remove('is-stormy');
+    }
     if (overlayTitleEl) overlayTitleEl.textContent = 'Patio al Límite';
     if (overlaySummaryEl) {
       overlaySummaryEl.textContent =
-        'Tocá lotes maduros para sostener los 30 carros en patio, adelantá los de lluvia inminente y usá los lotes de Reserva cuando el suelo quede sin piso.';
+        'Sostené el abastecimiento de caña durante 45 segundos para evitar paradas costosas de fábrica.';
+    }
+    if (rulesEl) {
+      rulesEl.classList.remove('d-none');
     }
     if (startBtn) {
       startBtn.innerHTML = '<i class="bi bi-play-fill me-2" aria-hidden="true"></i>Iniciar turno';

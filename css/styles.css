@@ -1509,35 +1509,68 @@ body.intro-active {
   }
 }
 
-/* Franja compacta de acceso al minijuego en index.html */
-.nz-game-teaser {
-  background-color: var(--bg-wine-deep);
-  border-top: 1px solid rgba(230, 199, 181, 0.14);
-  padding: 1.5rem 0;
-  color: #ffffff;
-}
-
-.nz-game-teaser-card {
+/* Tarjeta integrada de acceso a la Zona Arcade dentro de #cierre */
+.nz-arcade-banner {
+  max-width: 780px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  background: rgba(54, 13, 25, 0.58);
-  border: 1px solid rgba(230, 199, 181, 0.22);
-  border-radius: 16px;
-  padding: 1rem 1.35rem;
+  gap: 1.2rem;
+  background: linear-gradient(155deg, rgba(54, 13, 25, 0.72) 0%, rgba(20, 6, 10, 0.92) 100%);
+  border: 1px solid rgba(230, 199, 181, 0.28);
+  border-radius: 20px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 18px 42px rgba(8, 2, 4, 0.42);
 }
 
-.nz-game-teaser-title {
+.nz-arcade-banner-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.nz-arcade-banner-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  color: var(--accent-champagne);
+  background: rgba(184, 29, 56, 0.28);
+  border: 1px solid rgba(230, 199, 181, 0.25);
+  flex-shrink: 0;
+}
+
+.nz-arcade-banner-title {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 1.55rem;
   font-weight: 700;
   color: #ffffff;
   line-height: 1.1;
 }
 
-.nz-game-teaser-copy {
-  font-size: 0.9rem;
+.nz-arcade-banner-copy {
+  font-size: 0.92rem;
   color: rgba(255, 243, 245, 0.78);
+}
+
+.nz-arcade-banner-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.nz-arcade-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-champagne);
+  background: rgba(20, 6, 10, 0.55);
+  border: 1px solid rgba(230, 199, 181, 0.2);
+  border-radius: 999px;
+  padding: 0.18rem 0.62rem;
 }

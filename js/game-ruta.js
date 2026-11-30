@@ -6,6 +6,7 @@
   const overlayEl = document.getElementById('ruta-overlay');
   const overlayTitleEl = document.getElementById('ruta-overlay-title');
   const overlaySummaryEl = document.getElementById('ruta-overlay-summary');
+  const rulesEl = document.getElementById('ruta-rules');
   const startBtn = document.getElementById('btn-ruta-start');
   const soundBtn = document.getElementById('ruta-sound');
 
@@ -516,6 +517,9 @@
         `Cargas limpias: <strong>${state.canesCollected}</strong> · ` +
         `Impurezas finales: <strong>${state.mudPct} %</strong>`;
     }
+    if (rulesEl) {
+      rulesEl.classList.add('d-none');
+    }
     if (startBtn) {
       startBtn.innerHTML =
         '<i class="bi bi-arrow-repeat me-2" aria-hidden="true"></i>Correr de nuevo';
@@ -535,7 +539,10 @@
     if (overlayTitleEl) overlayTitleEl.textContent = 'Ruta a Fábrica';
     if (overlaySummaryEl) {
       overlaySummaryEl.textContent =
-        'Movete entre los 3 carriles (flechas, deslizando o con los botones de abajo) para juntar caña seca, sumar turbos y esquivar los pozos de barro.';
+        'Llevá el camión cañero hasta la fábrica en 40 segundos con la carga lo más limpia posible.';
+    }
+    if (rulesEl) {
+      rulesEl.classList.remove('d-none');
     }
     if (startBtn) {
       startBtn.innerHTML = '<i class="bi bi-play-fill me-2" aria-hidden="true"></i>Salir a ruta';

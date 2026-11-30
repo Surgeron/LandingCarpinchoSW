@@ -11,6 +11,7 @@
   const overlayEl = document.getElementById('rel-overlay');
   const overlayTitleEl = document.getElementById('rel-overlay-title');
   const overlaySummaryEl = document.getElementById('rel-overlay-summary');
+  const rulesEl = document.getElementById('rel-rules');
   const startBtn = document.getElementById('btn-rel-start');
 
   if (!gridEl || !startBtn) {
@@ -348,6 +349,9 @@
         `Combo máx.: <strong>x${state.maxCombo}</strong> · ` +
         `Precisión: <strong>${accuracy} %</strong>`;
     }
+    if (rulesEl) {
+      rulesEl.classList.add('d-none');
+    }
     if (startBtn) {
       startBtn.innerHTML =
         '<i class="bi bi-arrow-repeat me-2" aria-hidden="true"></i>Jugar de nuevo';
@@ -367,7 +371,10 @@
     if (overlayTitleEl) overlayTitleEl.textContent = 'Cosecha Relámpago';
     if (overlaySummaryEl) {
       overlaySummaryEl.textContent =
-        'Tocá primero los lotes en Riesgo Alto (+25) y los Maduros (+10) en 30 segundos. Evitá tocar lotes Inmaduros (-10) o Sin piso (-15).';
+        'Priorizá en 30 segundos qué lote cosechar primero sobre un mapa de 12 parcelas activas.';
+    }
+    if (rulesEl) {
+      rulesEl.classList.remove('d-none');
     }
     if (startBtn) {
       startBtn.innerHTML =

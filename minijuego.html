@@ -16,8 +16,8 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/arcade.css">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/arcade.css?v=2">
 </head>
 <body class="nz-game-page d-flex flex-column min-vh-100">
 
@@ -145,10 +145,25 @@
                   ¿Listo para cosechar?
                 </h2>
                 <p id="game-overlay-summary" class="nz-game-overlay-summary mb-3">
-                  Deslizá el dedo o arrastrá el mouse para cortar todas las cañas que puedas en 40 segundos, sumando combos sin tocar tormentas.
+                  Cosechá las cañas en el aire durante 40 segundos antes de que lleguen las tormentas.
                 </p>
 
-                <div id="game-legend" class="nz-game-legend mb-4">
+                <div id="ninja-rules" class="nz-rules-box mb-3">
+                  <div class="nz-rules-item">
+                    <i class="bi bi-hand-index-thumb text-info" aria-hidden="true"></i>
+                    <span><strong>Control:</strong> mantené presionado y deslizá el mouse o el dedo sobre las cañas.</span>
+                  </div>
+                  <div class="nz-rules-item">
+                    <i class="bi bi-stars text-warning" aria-hidden="true"></i>
+                    <span><strong>Qué suma:</strong> caña madura +10, dorada +30 y +3 s extra; cortes seguidos dan combo.</span>
+                  </div>
+                  <div class="nz-rules-item">
+                    <i class="bi bi-cloud-lightning-rain-fill text-danger" aria-hidden="true"></i>
+                    <span><strong>Qué evitar:</strong> las nubes de tormenta eléctricas te quitan 1 de tus 3 vidas.</span>
+                  </div>
+                </div>
+
+                <div id="game-legend" class="nz-game-legend mb-3">
                   <span class="nz-game-legend-pill pill-cane">
                     <i class="bi bi-slash-circle-fill" aria-hidden="true"></i>Caña madura +10
                   </span>
@@ -156,7 +171,7 @@
                     <i class="bi bi-stars" aria-hidden="true"></i>Caña dorada +30 (+3 s)
                   </span>
                   <span class="nz-game-legend-pill pill-mud">
-                    <i class="bi bi-cloud-lightning-rain-fill" aria-hidden="true"></i>Barro/Tormenta -1 vida
+                    <i class="bi bi-cloud-lightning-rain-fill" aria-hidden="true"></i>Tormenta -1 vida
                   </span>
                 </div>
 
@@ -169,7 +184,7 @@
         </div>
 
         <!-- =========================================================
-             PANEL 2: PATIO AL LÍMITE
+             PANEL 2: PATIO AL LÍMITE (CAMPO INMERSIVO)
              ========================================================= -->
         <div id="pane-game-patio" data-arcade-pane="patio" class="d-none" role="tabpanel">
           <div class="nz-game-card mx-auto">
@@ -198,36 +213,92 @@
               </button>
             </div>
 
-            <div class="nz-patio-board">
-              <div class="nz-patio-meter-wrap">
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                  <span class="small fw-semibold text-white">Nivel de caña en patio (la fábrica consume sin parar)</span>
-                  <span id="patio-meter-status" class="small fw-semibold text-champagne">Por encima del mínimo operativo</span>
+            <div id="patio-board" class="nz-patio-board">
+              <!-- Cielo del campo + Cerros de Jujuy + Ingenio -->
+              <div class="nz-field-sky">
+                <div class="nz-field-rain" aria-hidden="true"></div>
+
+                <div class="nz-field-horizon" aria-hidden="true">
+                  <svg class="nz-field-hills" viewBox="0 0 900 54" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0 54 L0 32 Q120 12 260 28 T560 22 T900 30 L900 54 Z" fill="#15803d" fill-opacity="0.78"/>
+                    <path d="M0 54 L0 40 Q180 24 380 38 T720 30 L900 40 L900 54 Z" fill="#14532d"/>
+                  </svg>
+                  <div class="nz-field-mill">
+                    <span class="nz-mill-smoke"></span>
+                    <svg width="46" height="36" viewBox="0 0 46 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="4" y="18" width="24" height="18" rx="2" fill="#334155"/>
+                      <polygon points="2,18 16,10 30,18" fill="#b81d38"/>
+                      <rect x="31" y="4" width="6" height="32" rx="1.5" fill="#1e293b"/>
+                      <rect x="30" y="4" width="8" height="4" fill="#dc2b4a"/>
+                    </svg>
+                  </div>
                 </div>
 
-                <div class="nz-patio-meter-track">
-                  <div id="patio-meter-bar" class="nz-patio-meter-fill meter-safe" style="width: 72%;"></div>
-                  <div class="nz-patio-meter-line" title="Mínimo 30 carros">
-                    <span class="nz-patio-meter-tag">Mín. 30 carros</span>
+                <div class="nz-patio-meter-wrap">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <span class="small fw-semibold text-white">Nivel de caña en patio (la fábrica muele sin parar)</span>
+                    <span id="patio-meter-status" class="small fw-semibold text-champagne">Por encima del mínimo operativo</span>
+                  </div>
+
+                  <div class="nz-patio-meter-track">
+                    <div id="patio-meter-bar" class="nz-patio-meter-fill meter-safe" style="width: 72%;"></div>
+                    <div class="nz-patio-meter-line" title="Mínimo 30 carros">
+                      <span class="nz-patio-meter-tag">Mín. 30 carros</span>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <div id="patio-lots-grid" class="nz-patio-lots-grid">
-                <!-- 6 lotes renderizados por js/game-patio.js -->
+              <!-- Camino rural con camión despachado hacia el ingenio -->
+              <div class="nz-field-road">
+                <span class="nz-road-label"><i class="bi bi-signpost-2 me-1" aria-hidden="true"></i>Camino rural hacia el ingenio</span>
+                <div id="patio-road-truck" class="nz-road-truck" aria-hidden="true">
+                  <svg width="42" height="22" viewBox="0 0 42 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="6" width="24" height="12" rx="2" fill="#b81d38"/>
+                    <rect x="4" y="2" width="20" height="7" rx="2" fill="#a3e635"/>
+                    <rect x="27" y="8" width="12" height="10" rx="2" fill="#dc2626"/>
+                    <rect x="31" y="10" width="6" height="4" rx="1" fill="#7dd3fc"/>
+                    <circle cx="9" cy="19" r="3" fill="#0f172a"/>
+                    <circle cx="21" cy="19" r="3" fill="#0f172a"/>
+                    <circle cx="34" cy="19" r="3" fill="#0f172a"/>
+                  </svg>
+                </div>
               </div>
 
-              <p id="patio-feedback" class="nz-patio-feedback text-center mt-3 mb-0">
-                Tocá lotes maduros para enviar caña y cambiá a Reserva cuando llueva.
-              </p>
+              <!-- Suelo de finca y 6 parcelas -->
+              <div class="nz-field-ground">
+                <div id="patio-lots-grid" class="nz-patio-lots-grid">
+                  <!-- 6 lotes renderizados por js/game-patio.js -->
+                </div>
+
+                <p id="patio-feedback" class="nz-patio-feedback text-center mt-3 mb-0">
+                  Tocá parcelas maduras para despachar camiones al ingenio antes de que llueva.
+                </p>
+              </div>
 
               <div id="patio-overlay" class="nz-game-overlay">
                 <h2 id="patio-overlay-title" class="nz-game-overlay-title mb-2">
                   Patio al Límite
                 </h2>
-                <p id="patio-overlay-summary" class="nz-game-overlay-summary mb-4">
-                  Tocá lotes maduros para sostener los 30 carros en patio, adelantá los de lluvia inminente y usá los lotes de Reserva cuando el suelo quede sin piso.
+                <p id="patio-overlay-summary" class="nz-game-overlay-summary mb-3">
+                  Sostené el abastecimiento de caña durante 45 segundos para evitar paradas costosas de fábrica.
                 </p>
+
+                <div id="patio-rules" class="nz-rules-box mb-4">
+                  <div class="nz-rules-item">
+                    <i class="bi bi-truck-front-fill text-success" aria-hidden="true"></i>
+                    <span><strong>Objetivo:</strong> tocá los lotes para enviar carros y mantener el patio en 30 carros o más.</span>
+                  </div>
+                  <div class="nz-rules-item">
+                    <i class="bi bi-cloud-rain-heavy-fill text-warning" aria-hidden="true"></i>
+                    <span><strong>Adelantar corte:</strong> cuando un lote avisa lluvia inminente, cosechalo ya (+9 carros y +USD 450).</span>
+                  </div>
+                  <div class="nz-rules-item">
+                    <i class="bi bi-shield-check text-info" aria-hidden="true"></i>
+                    <span><strong>Reserva bien drenada:</strong> si un lote común queda sin piso, usá los lotes de Reserva que nunca se inundan.</span>
+                  </div>
+                </div>
+
                 <button id="btn-patio-start" type="button" class="btn btn-nz-primary btn-lg">
                   <i class="bi bi-play-fill me-2" aria-hidden="true"></i>Iniciar turno
                 </button>
@@ -281,9 +352,25 @@
                 <h2 id="ruta-overlay-title" class="nz-game-overlay-title mb-2">
                   Ruta a Fábrica
                 </h2>
-                <p id="ruta-overlay-summary" class="nz-game-overlay-summary mb-4">
-                  Movete entre los 3 carriles (flechas, deslizando o con los botones de abajo) para juntar caña seca, sumar turbos y esquivar los pozos de barro.
+                <p id="ruta-overlay-summary" class="nz-game-overlay-summary mb-3">
+                  Llevá el camión cañero hasta la fábrica en 40 segundos con la carga lo más limpia posible.
                 </p>
+
+                <div id="ruta-rules" class="nz-rules-box mb-4">
+                  <div class="nz-rules-item">
+                    <i class="bi bi-arrows-expand-vertical text-info" aria-hidden="true"></i>
+                    <span><strong>Control:</strong> cambiá de carril con flechas / A-D, deslizando o con los botones de abajo.</span>
+                  </div>
+                  <div class="nz-rules-item">
+                    <i class="bi bi-award-fill text-success" aria-hidden="true"></i>
+                    <span><strong>Qué suma:</strong> juntá caña seca (+15 pts y limpia barro) y flechas turbo (+25 pts).</span>
+                  </div>
+                  <div class="nz-rules-item">
+                    <i class="bi bi-exclamation-octagon-fill text-danger" aria-hidden="true"></i>
+                    <span><strong>Qué evitar:</strong> pisar pozos de barro sube impurezas hasta 14 % y te resta 1 vida.</span>
+                  </div>
+                </div>
+
                 <button id="btn-ruta-start" type="button" class="btn btn-nz-primary btn-lg">
                   <i class="bi bi-play-fill me-2" aria-hidden="true"></i>Salir a ruta
                 </button>
@@ -340,9 +427,25 @@
                 <h2 id="rel-overlay-title" class="nz-game-overlay-title mb-2">
                   Cosecha Relámpago
                 </h2>
-                <p id="rel-overlay-summary" class="nz-game-overlay-summary mb-4">
-                  Tocá primero los lotes en Riesgo Alto (+25) y los Maduros (+10) en 30 segundos. Evitá tocar lotes Inmaduros (-10) o Sin piso (-15).
+                <p id="rel-overlay-summary" class="nz-game-overlay-summary mb-3">
+                  Priorizá en 30 segundos qué lote cosechar primero sobre un mapa de 12 parcelas activas.
                 </p>
+
+                <div id="rel-rules" class="nz-rules-box mb-4">
+                  <div class="nz-rules-item">
+                    <i class="bi bi-lightning-charge-fill text-warning" aria-hidden="true"></i>
+                    <span><strong>Control:</strong> tocá rápido las parcelas activas antes de que se termine su barra de tiempo.</span>
+                  </div>
+                  <div class="nz-rules-item">
+                    <i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i>
+                    <span><strong>Qué suma:</strong> Riesgo Alto (+25 pts antes que se inunde) y Maduros (+10 pts) suben tu combo.</span>
+                  </div>
+                  <div class="nz-rules-item">
+                    <i class="bi bi-x-octagon-fill text-danger" aria-hidden="true"></i>
+                    <span><strong>Qué evitar:</strong> lotes Verdes inmaduros (-10) y Sin piso (-15) cortan tu racha de combo.</span>
+                  </div>
+                </div>
+
                 <button id="btn-rel-start" type="button" class="btn btn-nz-primary btn-lg">
                   <i class="bi bi-lightning-fill me-2" aria-hidden="true"></i>Empezar 30 s
                 </button>
